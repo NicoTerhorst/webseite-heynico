@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/Library/CloudStorage/**)",
+      "Read(~/Documents/**)",
+      "Read(~/Downloads/**)",
+      "Read(~/Desktop/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/Developer/homelab/**)",
+      "Read(~/Developer/easybackup/**)",
+      "Read(.env)"
+    ]
+  }
+}

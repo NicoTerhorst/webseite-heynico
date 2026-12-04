@@ -22,10 +22,18 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - **Staging:** vorerst nur die lokale Vorschau (`npm run dev`; mit `npm run dev -- --host` auch auf dem Handy im WLAN). Bei Bedarf später Umzug auf Cloudflare Pages mit Vorschau-Adressen.
 - Rechtstexte (Impressum, Datenschutz, AGB, Buyout): Claude hilft beim Formulieren, ersetzt aber keine rechtliche Prüfung.
 
+## Arbeitsumgebung
+
+- **Direkt auf dem Mac, kein Container** (bewusst so entschieden, schlanker Weg).
+- **Sperrliste** in `.claude/settings.json`: Claude darf außerhalb des Projekts nicht in Nextcloud/CloudStorage, Dokumente, Downloads, Schreibtisch, `.ssh`, die anderen Projekte und keine `.env` lesen. Nicht aufweichen ohne Nicos Okay. Dateien aus Downloads legt Nico selbst ins Projekt.
+- **Browser für Claude:** `.mcp.json` bindet `chrome-devtools-mcp` (von Google) mit `--isolated` ein, also eigenes, leeres Chrome-Profil. In diesem Fenster nirgends einloggen. Damit prüft Claude die lokale Vorschau (`localhost:4321`) und vergleicht sie mit Figma, auch in Mobilbreite.
+- Auf dem Bazzite-PC muss evtl. der Chrome-Pfad angepasst werden (`--executablePath`), noch nicht getestet.
+
 ## Aktueller Stand
 
 - Grundgerüst angelegt: Layout, Header, Footer, leere Seiten (Start, Impressum, Datenschutz, AGB), drei Angebote als Markdown mit Platzhaltern.
-- Workflow `veroeffentlichen.yml` angelegt (nur manueller Start).
+- Workflow `veroeffentlichen.yml` angelegt (nur manueller Start), GitHub Pages eingeschaltet.
+- Browser-Modul und Sperrliste eingerichtet; Browser-Test nach Neuladen von VS Code steht noch aus.
 - Noch kein Design, noch nichts veröffentlicht.
 
 ## Offene Punkte
