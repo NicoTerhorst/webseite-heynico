@@ -1,0 +1,37 @@
+# Baut die Seite und stellt sie auf GitHub Pages online.
+# Läuft NICHT automatisch beim Pushen, sondern nur, wenn er von Hand gestartet wird
+# (in GitHub unter "Actions" oder mit: gh workflow run veroeffentlichen.yml).
+
+name: Veröffentlichen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projekt holen
+        uses: actions/checkout@v7
+      - name: Seite bauen
+        uses: withastro/action@v6
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages stellen
+        id: deployment
+        uses: actions/deploy-pages@v5

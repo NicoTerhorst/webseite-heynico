@@ -1,0 +1,7 @@
+/*
+  Globale Gestaltung: Farben, Schriften, Abstände.
+  Noch leer, das Design kommt aus dem Figma-Entwurf.
+
+  Schriften: .woff2-Dateien kommen in public/fonts/ und werden hier
+  per @font-face eingebunden (lokal, nicht von Google geladen).
+*/

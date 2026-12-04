@@ -1,0 +1,38 @@
+---
+// Grundschablone für alle Seiten: Kopf, Menü, Inhalt, Fuß.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+  // true = Seite soll nicht bei Google erscheinen (z. B. Angebote, die nur per Link verschickt werden).
+  nichtIndexieren?: boolean;
+}
+
+const { titel, beschreibung = '', nichtIndexieren = false } = Astro.props;
+const seitenTitel = titel === 'heynico' ? titel : `${titel} | heynico`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitenTitel}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    {nichtIndexieren && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- CookieFirst: Hier kommt später das Skript von CookieFirst hin (Nico trägt es ein). -->
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

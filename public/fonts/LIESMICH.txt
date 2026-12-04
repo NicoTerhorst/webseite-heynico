@@ -1,0 +1,2 @@
+Hier kommen die Schriftdateien (.woff2) hin.
+Sie werden in src/styles/global.css lokal eingebunden, nicht von Google geladen.

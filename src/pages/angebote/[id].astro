@@ -1,0 +1,29 @@
+---
+// Baut aus jeder Datei in src/content/angebote/ eine eigene Seite,
+// z. B. logoentwicklung.md → heynico.de/angebote/logoentwicklung
+import { getCollection, render } from 'astro:content';
+import Basis from '../../layouts/Basis.astro';
+
+export async function getStaticPaths() {
+  const angebote = await getCollection('angebote');
+  return angebote.map((angebot) => ({
+    params: { id: angebot.id },
+    props: { angebot },
+  }));
+}
+
+const { angebot } = Astro.props;
+const { Content } = await render(angebot);
+---
+
+<Basis
+  titel={angebot.data.titel}
+  beschreibung={angebot.data.kurzbeschreibung}
+  nichtIndexieren={!angebot.data.oeffentlich}
+>
+  <article>
+    <h1>{angebot.data.titel}</h1>
+    <p>{angebot.data.kurzbeschreibung}</p>
+    <Content />
+  </article>
+</Basis>
