@@ -10,7 +10,7 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 
 - **Astro** (statische Seite), Node/npm
 - **GitHub Pages**, Repo ist **öffentlich** (bewusste Ausnahme von der Regel „privat“)
-- Domain `heynico.de` (in `astro.config.mjs` als `site` eingetragen)
+- Domain `heynico.de`, registriert bei **IONOS** (in `astro.config.mjs` als `site` eingetragen)
 
 ## Projektspezifische Regeln
 
@@ -38,7 +38,7 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 
 ## Offene Punkte
 
-- [ ] Domain `heynico.de` verbinden (DNS beim Domain-Anbieter, Custom Domain in GitHub Pages). **Vorher nicht veröffentlichen**: die Seite ist auf die Domain eingestellt und funktioniert unter der github.io-Adresse nicht richtig.
+- [ ] Domain `heynico.de` verbinden (DNS-Einträge bei IONOS, Custom Domain in GitHub Pages). **Vorher nicht veröffentlichen**: die Seite ist auf die Domain eingestellt und funktioniert unter der github.io-Adresse nicht richtig.
 - [ ] Figma-Entwurf von Nico → Design umsetzen (Desktop + Mobil)
 - [ ] Schriften (.woff2) von Nico einbinden
 - [ ] CookieFirst-Skript einbinden (Nico)
