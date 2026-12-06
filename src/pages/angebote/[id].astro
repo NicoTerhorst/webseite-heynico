@@ -1,29 +1,75 @@
 ---
-// Baut aus jeder Datei in src/content/angebote/ eine eigene Seite,
-// z. B. logoentwicklung.md → heynico.de/angebote/logoentwicklung
-import { getCollection, render } from 'astro:content';
-import Basis from '../../layouts/Basis.astro';
+// Baut aus jedem Angebot in Sanity eine eigene Seite,
+// z. B. Adresse "logoentwicklung" → heynico.de/angebote/logoentwicklung
+// (Test im Branch cms-test; in main kommen die Angebote aus src/content/angebote/.)
+import {Image} from 'astro:assets'
+import Basis from '../../layouts/Basis.astro'
+import {holeAngebote, type Angebot} from '../../lib/sanity'
 
 export async function getStaticPaths() {
-  const angebote = await getCollection('angebote');
+  const angebote = await holeAngebote()
   return angebote.map((angebot) => ({
-    params: { id: angebot.id },
-    props: { angebot },
-  }));
+    params: {id: angebot.adresse},
+    props: {angebot},
+  }))
 }
 
-const { angebot } = Astro.props;
-const { Content } = await render(angebot);
+const {angebot} = Astro.props as {angebot: Angebot}
+
+// Bild höchstens 800 px breit, kleine Bilder nicht vergrößern.
+const bildBreite = angebot.bild ? Math.min(800, angebot.bild.breite) : 0
+const bildHoehe = angebot.bild ? Math.round((bildBreite * angebot.bild.hoehe) / angebot.bild.breite) : 0
 ---
 
 <Basis
-  titel={angebot.data.titel}
-  beschreibung={angebot.data.kurzbeschreibung}
-  nichtIndexieren={!angebot.data.oeffentlich}
+  titel={angebot.titel}
+  beschreibung={angebot.kurzbeschreibung}
+  nichtIndexieren={!angebot.oeffentlich}
 >
   <article>
-    <h1>{angebot.data.titel}</h1>
-    <p>{angebot.data.kurzbeschreibung}</p>
-    <Content />
+    <h1>{angebot.titel}</h1>
+    <p>{angebot.kurzbeschreibung}</p>
+
+    {
+      angebot.bild && (
+        <Image
+          src={angebot.bild.url}
+          alt={angebot.bild.alt}
+          width={bildBreite}
+          height={bildHoehe}
+        />
+      )
+    }
+
+    {
+      angebot.leistungen && angebot.leistungen.length > 0 && (
+        <>
+          <h2>Leistungen</h2>
+          <ul>
+            {angebot.leistungen.map((leistung) => (
+              <li>{leistung}</li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    {
+      angebot.ablauf && (
+        <>
+          <h2>Ablauf</h2>
+          <p style="white-space: pre-line">{angebot.ablauf}</p>
+        </>
+      )
+    }
+
+    {
+      angebot.nutzungsrechte && (
+        <>
+          <h2>Nutzungsrechte und Buyout</h2>
+          <p style="white-space: pre-line">{angebot.nutzungsrechte}</p>
+        </>
+      )
+    }
   </article>
 </Basis>
