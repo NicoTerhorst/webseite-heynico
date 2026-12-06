@@ -15,6 +15,7 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 ## Projektspezifische Regeln
 
 - **Pushen ≠ Veröffentlichen.** Pushen (auch bei „Feierabend“/„Gerätewechsel“) stellt nichts online. Live geht die Seite nur, wenn Nico „Veröffentlichen“ sagt: dann `gh workflow run veroeffentlichen.yml` und den Lauf prüfen.
+- **Personenbezogene Angaben nur als Platzhalter** (`[Vorname Nachname]`, `[E-Mail-Adresse]`, Anschrift), bis die geschäftliche E-Mail eingerichtet ist und alles endgültig feststeht. Dann alles auf einmal eintragen. Keine Hinweise auf private Mail, private Domains o. Ä. ins Repo.
 - **Repo ist öffentlich:** Nichts committen, was nicht auch auf der fertigen Seite stehen dürfte. Keine Kundendaten, keine Zugangsdaten, keine Angebote mit echten Namen. Gepushtes bleibt in der Git-Geschichte.
 - **Design kommt aus Figma.** Nico liefert Figma-Links. Nichts eigenmächtig gestalten; Farben, Schriften und Abstände aus Figma-Variablen bzw. Styles übernehmen.
 - **Angebotsseiten** sind nur per Link erreichbar: nicht im Menü, `noindex` (Feld `oeffentlich: false` in der Markdown-Datei). **Keine Preise** auf der Seite, nur Leistungsbeschreibungen und Nutzungsrechte/Buyout.
@@ -33,7 +34,7 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 
 - Grundgerüst angelegt: Layout, Header, Footer, leere Seiten (Start, Impressum, Datenschutz, AGB), drei Angebote als Markdown mit Platzhaltern.
 - Workflow `veroeffentlichen.yml` angelegt (nur manueller Start), GitHub Pages eingeschaltet.
-- Browser-Modul und Sperrliste eingerichtet; Browser-Test nach Neuladen von VS Code steht noch aus.
+- Browser-Modul und Sperrliste eingerichtet; Browser-Test erfolgreich (lokale Vorschau, Desktop und Mobilbreite).
 - Noch kein Design, noch nichts veröffentlicht.
 
 ## Offene Punkte
@@ -41,5 +42,8 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - [ ] Domain `heynico.de` verbinden (DNS-Einträge bei IONOS, Custom Domain in GitHub Pages). **Vorher nicht veröffentlichen**: die Seite ist auf die Domain eingestellt und funktioniert unter der github.io-Adresse nicht richtig.
 - [ ] Figma-Entwurf von Nico → Design umsetzen (Desktop + Mobil)
 - [ ] Schriften (.woff2) von Nico einbinden
-- [ ] CookieFirst-Skript einbinden (Nico)
-- [ ] Texte: Startseite, Angebote, Impressum, Datenschutz, AGB, Buyout-Regelungen
+- [ ] CookieFirst: klären, ob überhaupt nötig. Die Seite setzt keine Cookies; die Datenschutzerklärung sagt das so. Kommt CookieFirst doch, muss die Datenschutzerklärung ergänzt werden.
+- [ ] Texte: Startseite, Angebote, AGB, Buyout-Regelungen
+- [ ] Datenschutzerklärung fertigstellen: Text steht (Stand Dez. 2026, Ansprache „du“). Offen: Anschrift (wie Impressum), Name und E-Mail (Platzhalter), E-Mail-Anbieter, Angaben zu GitHub prüfen, rechtliche Prüfung.
+- [ ] Impressum fertigstellen: Aufbau steht. Offen sind Name, Anschrift und E-Mail (alles Platzhalter; erst die endgültigen Angaben committen) und ggf. ein zweiter Kontaktweg. Steuernummer bewusst nicht ins Impressum.
+- [ ] Headless CMS (Sanity o. Ä., auch Git-basierte wie Keystatic prüfen) an dieser Seite testen, bevor Nico einem Bekannten eine Webseite anbietet. Test in einem eigenen Branch, damit `main` sauber bleibt. Vorlage dazu: `~/Developer/VORLAGE-WEBPROJEKT.md`, Abschnitt 8.

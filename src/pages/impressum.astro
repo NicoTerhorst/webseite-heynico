@@ -1,8 +1,33 @@
 ---
+// Impressum nach § 5 DDG.
+// OFFEN vor dem Veröffentlichen:
+// - Anschrift: Platzhalter. Nico entscheidet noch zwischen eigener Adresse und
+//   Impressums-/Postanschrift. Erst die ENDGÜLTIGE Anschrift committen (Repo ist öffentlich,
+//   alte Stände bleiben in der Git-Geschichte).
+// - E-Mail-Adresse: Platzhalter, bis die geschäftliche Adresse eingerichtet ist.
+// - Name: Platzhalter, bis Anschrift und E-Mail feststehen (dann alles auf einmal eintragen).
+// - Steuernummer bewusst NICHT angeben (keine Pflicht; USt-IdNr. nur angeben, falls vorhanden).
 import Basis from '../layouts/Basis.astro';
 ---
 
-<Basis titel="Impressum">
+<Basis titel="Impressum" beschreibung="Impressum von heynico">
   <h1>Impressum</h1>
-  <p>Platzhalter: Angaben gemäß § 5 DDG (Name, Anschrift, Kontakt, ggf. USt-IdNr.).</p>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    [Vorname Nachname]<br />
+    [Straße und Hausnummer]<br />
+    [PLZ und Ort]
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: [E-Mail-Adresse]
+  </p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen.
+  </p>
 </Basis>
