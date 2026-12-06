@@ -4,17 +4,17 @@
 // (Test im Branch cms-test; in main kommen die Angebote aus src/content/angebote/.)
 import {Image} from 'astro:assets'
 import Basis from '../../layouts/Basis.astro'
-import {holeAngebote, type Angebot} from '../../lib/sanity'
+import {holeAngebot, holeAngebotAdressen} from '../../lib/sanity'
 
 export async function getStaticPaths() {
-  const angebote = await holeAngebote()
-  return angebote.map((angebot) => ({
-    params: {id: angebot.adresse},
-    props: {angebot},
-  }))
+  const adressen = await holeAngebotAdressen()
+  return adressen.map((adresse) => ({params: {id: adresse}}))
 }
 
-const {angebot} = Astro.props as {angebot: Angebot}
+// Inhalt frisch abfragen (nicht über getStaticPaths), sonst zeigt die
+// lokale Vorschau Änderungen aus Sanity erst nach einem Neustart.
+const angebot = await holeAngebot(Astro.params.id!)
+if (!angebot) return Astro.redirect('/404')
 
 // Bild höchstens 800 px breit, kleine Bilder nicht vergrößern.
 const bildBreite = angebot.bild ? Math.min(800, angebot.bild.breite) : 0

@@ -22,9 +22,16 @@ export interface Angebot {
   oeffentlich?: boolean
 }
 
-// Alle veröffentlichten Angebote mit den Feldern, die die Seite braucht.
-export function holeAngebote(): Promise<Angebot[]> {
-  return sanity.fetch(`*[_type == "angebot" && defined(adresse.current)]{
+// Nur die Adressen aller Angebote (für die Liste der Seiten).
+export function holeAngebotAdressen(): Promise<string[]> {
+  return sanity.fetch(`*[_type == "angebot" && defined(adresse.current)].adresse.current`)
+}
+
+// Ein Angebot mit allen Feldern, die die Seite braucht.
+// Wird pro Seite abgefragt, damit die lokale Vorschau Änderungen aus Sanity beim Neuladen zeigt.
+export function holeAngebot(adresse: string): Promise<Angebot | null> {
+  return sanity.fetch(
+    `*[_type == "angebot" && adresse.current == $adresse][0]{
     titel,
     "adresse": adresse.current,
     kurzbeschreibung,
@@ -38,5 +45,7 @@ export function holeAngebote(): Promise<Angebot[]> {
     ablauf,
     nutzungsrechte,
     oeffentlich
-  }`)
+  }`,
+    {adresse},
+  )
 }
