@@ -29,12 +29,15 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - **Sperrliste** in `.claude/settings.json`: Claude darf außerhalb des Projekts nicht in Nextcloud/CloudStorage, Dokumente, Downloads, Schreibtisch, `.ssh`, die anderen Projekte und keine `.env` lesen. Nicht aufweichen ohne Nicos Okay. Dateien aus Downloads legt Nico selbst ins Projekt.
 - **Browser für Claude:** `.mcp.json` bindet `chrome-devtools-mcp` (von Google) mit `--isolated` ein, also eigenes, leeres Chrome-Profil. In diesem Fenster nirgends einloggen. Damit prüft Claude die lokale Vorschau (`localhost:4321`) und vergleicht sie mit Figma, auch in Mobilbreite.
 - Auf dem Bazzite-PC muss evtl. der Chrome-Pfad angepasst werden (`--executablePath`), noch nicht getestet.
+- **Sanity auf einem neuen Gerät:** `npx sanity@latest login` (macht Nico selbst im Terminal), im Branch `cms-test` dann `npm install` im Hauptordner und in `studio/`. Der Datenbestand ist öffentlich lesbar: nur Testinhalte, nichts Persönliches. Studio lokal: `cd studio && npm run dev` (Port 3333).
 
 ## Aktueller Stand
 
 - Grundgerüst angelegt: Layout, Header, Footer, leere Seiten (Start, Impressum, Datenschutz, AGB), drei Angebote als Markdown mit Platzhaltern.
 - Workflow `veroeffentlichen.yml` angelegt (nur manueller Start), GitHub Pages eingeschaltet.
 - Browser-Modul und Sperrliste eingerichtet; Browser-Test erfolgreich (lokale Vorschau, Desktop und Mobilbreite).
+- Impressum und Datenschutzerklärung: Aufbau und Text stehen, persönliche Angaben als Platzhalter.
+- **CMS-Test mit Sanity läuft im Branch `cms-test`** (nicht in `main`): Studio in `studio/`, Inhaltstyp „Angebot“, Angebotsseiten holen ihre Inhalte beim Bauen aus Sanity (`src/lib/sanity.ts`). Bilder werden beim Bauen lokal gespeichert, keine Verweise auf Sanity im Ergebnis. Bearbeiten im Studio → Vorschau zeigt Änderung beim Neuladen: funktioniert.
 - Noch kein Design, noch nichts veröffentlicht.
 
 ## Offene Punkte
@@ -46,4 +49,8 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - [ ] Texte: Startseite, Angebote, AGB, Buyout-Regelungen
 - [ ] Datenschutzerklärung fertigstellen: Text steht (Stand Dez. 2026, Ansprache „du“). Offen: Anschrift (wie Impressum), Name und E-Mail (Platzhalter), E-Mail-Anbieter, Angaben zu GitHub prüfen, rechtliche Prüfung.
 - [ ] Impressum fertigstellen: Aufbau steht. Offen sind Name, Anschrift und E-Mail (alles Platzhalter; erst die endgültigen Angaben committen) und ggf. ein zweiter Kontaktweg. Steuernummer bewusst nicht ins Impressum.
-- [ ] Headless CMS (Sanity o. Ä., auch Git-basierte wie Keystatic prüfen) an dieser Seite testen, bevor Nico einem Bekannten eine Webseite anbietet. Test in einem eigenen Branch, damit `main` sauber bleibt. Vorlage dazu: `~/Developer/VORLAGE-WEBPROJEKT.md`, Abschnitt 8.
+- [ ] CMS-Test fortsetzen (Branch `cms-test`), Hintergrund: Nico will Astro + Sanity testen, bevor er einem Bekannten eine Hof-Webseite anbietet (Alpakawanderungen, Verkaufshütte, Eier). Empfehlung Sanity, weil Login ohne GitHub und rein statisch auf GitHub Pages möglich (Keystatic braucht einen Server). Nächste Schritte:
+  - Studio online stellen (`sanity deploy`), vorher Namen in `studio/sanity.cli.ts` eintragen (Vorschlag `heynico-test`), dann auf dem Handy testen.
+  - Automatischen Neubau nach „Publish“ (Webhook → GitHub Actions) nur simulieren; für heynico.de gilt weiter „Pushen ≠ Veröffentlichen“.
+  - Bekannte Einschränkung: Neue Angebote oder geänderte Adressen erscheinen in der lokalen Vorschau erst nach Neustart.
+  - Danach entscheiden, ob Sanity in `main` übernommen wird oder der Branch nur als Testfeld bleibt.
