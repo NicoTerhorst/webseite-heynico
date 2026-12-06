@@ -54,3 +54,9 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
   - Automatischen Neubau nach „Publish“ (Webhook → GitHub Actions) nur simulieren; für heynico.de gilt weiter „Pushen ≠ Veröffentlichen“.
   - Bekannte Einschränkung: Neue Angebote oder geänderte Adressen erscheinen in der lokalen Vorschau erst nach Neustart.
   - Danach entscheiden, ob Sanity in `main` übernommen wird oder der Branch nur als Testfeld bleibt.
+- [ ] **Vorlagen-Repo für Webprojekte** (betrifft `~/Developer`, nicht nur dieses Projekt). Entschieden: statt der Markdown-Vorlage ein privates GitHub-Template-Repo (Vorschlag `vorlage-webseite`), neue Projekte dann per `gh repo create <name> --template NicoTerhorst/vorlage-webseite --private --clone`. Anlegen erst, wenn Nico „Leg das Vorlagen-Repo an“ sagt. Geplant:
+  - Inhalt: neutrales Grundgerüst aus diesem Projekt (ohne heynico-Angaben), `.claude/settings.json`, `.mcp.json`, Workflow, Gerüste für Impressum/Datenschutz mit Platzhaltern, CLAUDE.md mit Steckbrief und Einrichtungs-Checkliste.
+  - Sanity nicht fest einbauen, sondern als Anleitung zum Nachrüsten mit den Erkenntnissen aus `cms-test` (Bilder lokal über `image.domains`, Inhalt pro Seite abfragen wegen Vorschau-Zwischenspeicher, öffentlicher Datenbestand, Login pro Gerät, `sanity deploy`).
+  - Korrektur gegenüber `~/Developer/VORLAGE-WEBPROJEKT.md`: Keystatic braucht einen Server und läuft nicht auf GitHub Pages.
+  - Steckbrief um Fragen für Kundenprojekte ergänzen: Wem gehören Domain, Repo, CMS-Projekt? Wer hat Zugang? Wer steht im Impressum? Privates Repo → GitHub Pages nur im Bezahltarif, sonst Cloudflare Pages.
+  - `~/Developer/CLAUDE.md`: Regel „Kundenprojekte gehören nicht hierher“ klären (Vorschlag: Kunden-Webseiten als Code mit privatem Repo in `~/Developer`, Kundenunterlagen bleiben in der Nextcloud) und `VORLAGE-WEBPROJEKT.md` durch Verweis auf das Repo ersetzen (Löschen nur mit Nicos Okay).
