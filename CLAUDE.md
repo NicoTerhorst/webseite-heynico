@@ -29,7 +29,6 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - **Sperrliste** in `.claude/settings.json`: Claude darf außerhalb des Projekts nicht in Nextcloud/CloudStorage, Dokumente, Downloads, Schreibtisch, `.ssh`, die anderen Projekte und keine `.env` lesen. Nicht aufweichen ohne Nicos Okay. Dateien aus Downloads legt Nico selbst ins Projekt.
 - **Browser für Claude:** `.mcp.json` bindet `chrome-devtools-mcp` (von Google) mit `--isolated` ein, also eigenes, leeres Chrome-Profil. In diesem Fenster nirgends einloggen. Damit prüft Claude die lokale Vorschau (`localhost:4321`) und vergleicht sie mit Figma, auch in Mobilbreite.
 - Auf dem Bazzite-PC muss evtl. der Chrome-Pfad angepasst werden (`--executablePath`), noch nicht getestet.
-- **Sanity auf einem neuen Gerät:** `npx sanity@latest login` (macht Nico selbst im Terminal), im Branch `cms-test` dann `npm install` im Hauptordner und in `studio/`. Der Datenbestand ist öffentlich lesbar: nur Testinhalte, nichts Persönliches. Studio lokal: `cd studio && npm run dev` (Port 3333).
 
 ## Aktueller Stand
 
@@ -37,7 +36,8 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - Workflow `veroeffentlichen.yml` angelegt (nur manueller Start), GitHub Pages eingeschaltet.
 - Browser-Modul und Sperrliste eingerichtet; Browser-Test erfolgreich (lokale Vorschau, Desktop und Mobilbreite).
 - Impressum und Datenschutzerklärung: Aufbau und Text stehen, persönliche Angaben als Platzhalter.
-- **CMS-Test mit Sanity läuft im Branch `cms-test`** (nicht in `main`): Studio in `studio/`, Inhaltstyp „Angebot“, Angebotsseiten holen ihre Inhalte beim Bauen aus Sanity (`src/lib/sanity.ts`). Bilder werden beim Bauen lokal gespeichert, keine Verweise auf Sanity im Ergebnis. Bearbeiten im Studio → Vorschau zeigt Änderung beim Neuladen: funktioniert.
+- **Kein CMS für diese Seite.** Inhalte bleiben Markdown im Repo. Der Sanity-Test ist beendet, das Sanity-Konto gelöscht; der Branch `cms-test` ist damit nur noch Archiv und nicht mehr lauffähig. Für spätere Projekte mit CMS setzt Nico auf **Pages CMS**.
+- Konzeption gestartet (Dez. 2026): Startseite soll Vertrauen schaffen und zur Terminvereinbarung führen, E-Mail nur zweitrangig. Wirkung: persönlich und warm, klar und verbindlich. Das vorhandene Logo ist vorläufig.
 - Noch kein Design, noch nichts veröffentlicht.
 
 ## Offene Punkte
@@ -49,14 +49,11 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - [ ] Texte: Startseite, Angebote, AGB, Buyout-Regelungen
 - [ ] Datenschutzerklärung fertigstellen: Text steht (Stand Dez. 2026, Ansprache „du“). Offen: Anschrift (wie Impressum), Name und E-Mail (Platzhalter), E-Mail-Anbieter, Angaben zu GitHub prüfen, rechtliche Prüfung.
 - [ ] Impressum fertigstellen: Aufbau steht. Offen sind Name, Anschrift und E-Mail (alles Platzhalter; erst die endgültigen Angaben committen) und ggf. ein zweiter Kontaktweg. Steuernummer bewusst nicht ins Impressum.
-- [ ] CMS-Test fortsetzen (Branch `cms-test`), Hintergrund: Nico will Astro + Sanity testen, bevor er einem Bekannten eine Hof-Webseite anbietet (Alpakawanderungen, Verkaufshütte, Eier). Empfehlung Sanity, weil Login ohne GitHub und rein statisch auf GitHub Pages möglich (Keystatic braucht einen Server). Nächste Schritte:
-  - Studio online stellen (`sanity deploy`), vorher Namen in `studio/sanity.cli.ts` eintragen (Vorschlag `heynico-test`), dann auf dem Handy testen.
-  - Automatischen Neubau nach „Publish“ (Webhook → GitHub Actions) nur simulieren; für heynico.de gilt weiter „Pushen ≠ Veröffentlichen“.
-  - Bekannte Einschränkung: Neue Angebote oder geänderte Adressen erscheinen in der lokalen Vorschau erst nach Neustart.
-  - Danach entscheiden, ob Sanity in `main` übernommen wird oder der Branch nur als Testfeld bleibt.
+- [ ] Branch `cms-test` und Reste in `studio/` löschen (nur mit Nicos Okay).
+- [ ] Terminbuchung: Anbieter wählen (Calendly, Cal.com o. Ä.). Nur **verlinken**, nicht einbetten (Regel „keine externen Ressourcen“), und in der Datenschutzerklärung ergänzen.
 - [ ] **Vorlagen-Repo für Webprojekte** (betrifft `~/Developer`, nicht nur dieses Projekt). Entschieden: statt der Markdown-Vorlage ein privates GitHub-Template-Repo (Vorschlag `vorlage-webseite`), neue Projekte dann per `gh repo create <name> --template NicoTerhorst/vorlage-webseite --private --clone`. Anlegen erst, wenn Nico „Leg das Vorlagen-Repo an“ sagt. Geplant:
   - Inhalt: neutrales Grundgerüst aus diesem Projekt (ohne heynico-Angaben), `.claude/settings.json`, `.mcp.json`, Workflow, Gerüste für Impressum/Datenschutz mit Platzhaltern, CLAUDE.md mit Steckbrief und Einrichtungs-Checkliste.
-  - Sanity nicht fest einbauen, sondern als Anleitung zum Nachrüsten mit den Erkenntnissen aus `cms-test` (Bilder lokal über `image.domains`, Inhalt pro Seite abfragen wegen Vorschau-Zwischenspeicher, öffentlicher Datenbestand, Login pro Gerät, `sanity deploy`).
+  - CMS nicht fest einbauen, sondern Anleitung zum Nachrüsten mit Pages CMS beilegen (Sanity wird nicht weiterverfolgt).
   - Korrektur gegenüber `~/Developer/VORLAGE-WEBPROJEKT.md`: Keystatic braucht einen Server und läuft nicht auf GitHub Pages.
   - Steckbrief um Fragen für Kundenprojekte ergänzen: Wem gehören Domain, Repo, CMS-Projekt? Wer hat Zugang? Wer steht im Impressum? Privates Repo → GitHub Pages nur im Bezahltarif, sonst Cloudflare Pages.
   - `~/Developer/CLAUDE.md`: Regel „Kundenprojekte gehören nicht hierher“ klären (Vorschlag: Kunden-Webseiten als Code mit privatem Repo in `~/Developer`, Kundenunterlagen bleiben in der Nextcloud) und `VORLAGE-WEBPROJEKT.md` durch Verweis auf das Repo ersetzen (Löschen nur mit Nicos Okay).
