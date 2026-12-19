@@ -36,7 +36,7 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - Workflow `veroeffentlichen.yml` angelegt (nur manueller Start), GitHub Pages eingeschaltet.
 - Browser-Modul und Sperrliste eingerichtet; Browser-Test erfolgreich (lokale Vorschau, Desktop und Mobilbreite).
 - Impressum und Datenschutzerklärung: Aufbau und Text stehen, persönliche Angaben als Platzhalter.
-- **Kein CMS für diese Seite.** Inhalte bleiben Markdown im Repo. Der Sanity-Test ist beendet, das Sanity-Konto gelöscht; der Branch `cms-test` ist damit nur noch Archiv und nicht mehr lauffähig. Für spätere Projekte mit CMS setzt Nico auf **Pages CMS**.
+- **Kein CMS für diese Seite.** Inhalte bleiben Markdown im Repo. Der Sanity-Test ist beendet, das Sanity-Konto gelöscht, der Branch `cms-test` gelöscht. Für spätere Projekte mit CMS setzt Nico auf **Pages CMS**.
 - Konzeption gestartet (Dez. 2026): Startseite soll Vertrauen schaffen und zur Terminvereinbarung führen, E-Mail nur zweitrangig. Wirkung: persönlich und warm, klar und verbindlich. Das vorhandene Logo ist vorläufig.
 - Noch kein Design, noch nichts veröffentlicht.
 
@@ -49,7 +49,6 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - [ ] Texte: Startseite, Angebote, AGB, Buyout-Regelungen
 - [ ] Datenschutzerklärung fertigstellen: Text steht (Stand Dez. 2026, Ansprache „du“). Offen: Anschrift (wie Impressum), Name und E-Mail (Platzhalter), E-Mail-Anbieter, Angaben zu GitHub prüfen, rechtliche Prüfung.
 - [ ] Impressum fertigstellen: Aufbau steht. Offen sind Name, Anschrift und E-Mail (alles Platzhalter; erst die endgültigen Angaben committen) und ggf. ein zweiter Kontaktweg. Steuernummer bewusst nicht ins Impressum.
-- [ ] Branch `cms-test` und Reste in `studio/` löschen (nur mit Nicos Okay).
 - [ ] Terminbuchung: Anbieter wählen (Calendly, Cal.com o. Ä.). Nur **verlinken**, nicht einbetten (Regel „keine externen Ressourcen“), und in der Datenschutzerklärung ergänzen.
 - [ ] **Vorlagen-Repo für Webprojekte** (betrifft `~/Developer`, nicht nur dieses Projekt). Entschieden: statt der Markdown-Vorlage ein privates GitHub-Template-Repo (Vorschlag `vorlage-webseite`), neue Projekte dann per `gh repo create <name> --template NicoTerhorst/vorlage-webseite --private --clone`. Anlegen erst, wenn Nico „Leg das Vorlagen-Repo an“ sagt. Geplant:
   - Inhalt: neutrales Grundgerüst aus diesem Projekt (ohne heynico-Angaben), `.claude/settings.json`, `.mcp.json`, Workflow, Gerüste für Impressum/Datenschutz mit Platzhaltern, CLAUDE.md mit Steckbrief und Einrichtungs-Checkliste.
