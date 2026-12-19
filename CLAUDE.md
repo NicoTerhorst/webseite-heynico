@@ -38,11 +38,14 @@ Webseite für Nicos Nebengewerbe unter **heynico.de**: eine Erklärseite für wa
 - Impressum und Datenschutzerklärung: Aufbau und Text stehen, persönliche Angaben als Platzhalter.
 - **Kein CMS für diese Seite.** Inhalte bleiben Markdown im Repo. Der Sanity-Test ist beendet, das Sanity-Konto gelöscht, der Branch `cms-test` gelöscht. Für spätere Projekte mit CMS setzt Nico auf **Pages CMS**.
 - Konzeption gestartet (Dez. 2026): Startseite soll Vertrauen schaffen und zur Terminvereinbarung führen, E-Mail nur zweitrangig. Wirkung: persönlich und warm, klar und verbindlich. Das vorhandene Logo ist vorläufig.
-- Noch kein Design, noch nichts veröffentlicht.
+- Gestaltungsrichtung (19.12.2026): ruhig und hochwertig wie ein Fotolabor oder eine Galerie (viel Weiß, die gezeigten Arbeiten stehen im Mittelpunkt), Rot nur als Akzent. Mid-Century nur als Würze. Grafiken aus Grundformen im Bauhaus-Stil, testweise leicht animiert (abschaltbar, `prefers-reduced-motion` beachten). Entwürfe liegen bewusst nicht im Repo.
+- Noch kein fertiges Design, noch nichts veröffentlicht.
 
 ## Offene Punkte
 
 - [ ] Domain `heynico.de` verbinden (DNS-Einträge bei IONOS, Custom Domain in GitHub Pages). **Vorher nicht veröffentlichen**: die Seite ist auf die Domain eingestellt und funktioniert unter der github.io-Adresse nicht richtig.
+- [ ] Markenauftritt und Domain endgültig festlegen, **bevor** die Domain verbunden wird
+- [ ] Zwei, drei echte Arbeiten auswählen (mit Freigabe) und ein Porträt machen
 - [ ] Figma-Entwurf von Nico → Design umsetzen (Desktop + Mobil)
 - [ ] Schriften (.woff2) von Nico einbinden
 - [ ] CookieFirst: klären, ob überhaupt nötig. Die Seite setzt keine Cookies; die Datenschutzerklärung sagt das so. Kommt CookieFirst doch, muss die Datenschutzerklärung ergänzt werden.
